@@ -1,1 +1,218 @@
+# WEEK 2: FORENSIC INVESTIGATION — UNREVERSED WALLET DEBITS ON FAILED AND REVERSED TRANSACTIONS
 
+**Team:** A — KoloVault  
+**Squad:** Forensics Squad  
+**Role:** Person 2  
+**Case File:** 02
+
+## 1. PROBLEM: WHAT WAS BROKEN?
+
+The investigation focused on a potential financial control failure involving failed and reversed transactions where the `wallet_debited` field remained TRUE.
+
+KoloVault's transaction records indicated that some transactions had failed or been reversed, yet the debit indicator remained active.
+
+This raised an important question:
+
+**Were customers actually refunded after unsuccessful transactions, or were some wallet debits left outstanding?**
+
+The issue required investigation because unresolved wallet debits could expose customers to financial losses, create reconciliation differences, and weaken confidence in KoloVault's automatic reversal controls.
+
+## 2. INVESTIGATION OBJECTIVES
+
+My objectives were to:
+
+- Identify failed and reversed transactions where wallet_debited = TRUE.
+- Establish the number of affected transactions and unique user accounts.
+- Quantify the principal amount and associated transaction fees.
+- Link affected transactions to customer support tickets.
+- Investigate transaction concentration by channel and month.
+- Determine whether the available evidence supported or contradicted a breakdown in the automatic reversal process.
+- Identify additional records required to establish whether customers received refunds.
+
+## 3. ACTIONS: WHAT I DID
+
+### Step 1: Reviewed the relevant datasets
+
+I examined the following cleaned tables:
+
+- CLEANED_TRANSACTION
+- CLEANED_SUPPORT_TICKETS
+- CLEANED_USERS
+
+I identified the transaction ID, user ID, transaction date, transaction type, channel, amount, fee, transaction status, and wallet debit indicator as the main investigation fields.
+
+### Step 2: Defined the investigation criteria
+
+I isolated transactions meeting both conditions:
+
+- Status = failed or reversed.
+- Wallet_debited = TRUE.
+
+This established the target population for the investigation.
+
+### Step 3: Investigated duplicate transaction records
+
+I reviewed transaction identifiers to prevent repeated transaction records from inflating the investigation totals.
+
+The raw transaction table contained 181,848 records, while the cleaned transaction table contained 179,161 records.
+
+The difference was 2,687 records.
+
+For this particular case, the affected transaction population contained 1,346 raw records representing 1,329 unique transaction IDs.
+
+### Step 4: Quantified the financial exposure
+
+I grouped the affected transactions by status and calculated the associated principal amounts and fees.
+
+I separated failed transactions from reversed transactions to avoid treating both categories as having the same level of financial certainty.
+
+### Step 5: Linked transactions to support tickets
+
+I matched affected transaction IDs against the `related_txn_id` field in the support ticket table.
+
+I examined ticket statuses to establish whether complaints associated with the affected transactions had been resolved or remained open.
+
+### Step 6: Investigated transaction patterns
+
+I examined the affected records by:
+
+- Transaction channel.
+- Transaction type.
+- Month of occurrence.
+- Number of affected user accounts.
+
+This helped identify where the issue was concentrated and whether there were periods requiring further investigation.
+
+### Step 7: Evaluated alternative explanations
+
+I considered whether the TRUE wallet debit indicator represented an outstanding debit or simply recorded that a debit occurred when the transaction was initiated.
+
+I also considered whether an external bank settlement or wallet credit could have reversed the financial effect without changing the original transaction flag.
+
+## 4. RESULTS: WHAT CHANGED?
+
+### A. Transaction population
+
+| Measurement | Result |
+|---|---:|
+| Failed/reversed transactions reviewed | 6,361 |
+| Transactions with wallet_debited = TRUE | 1,329 |
+| Unique affected accounts | 1,255 |
+| Percentage of failed/reversed transactions affected | 20.9% |
+
+### B. Financial exposure
+
+**Figures recalculated from the attached cleaned workbook:**
+
+| Transaction category | Records | Principal |
+|---|---:|---:|
+| Failed and debited | 614 | ₦4,434,100 |
+| Reversed and debited | 715 | ₦5,412,830 |
+| Total | 1,329 | ₦9,846,930 |
+
+Additional fees on failed transactions amounted to ₦29,892.60.
+
+Combined principal and failed-transaction fees: **₦9,876,822.60**.
+
+These figures represent recorded transaction exposure, not confirmed financial loss.
+
+### C. Customer support investigation
+
+| Category | Matched tickets | Ticket status |
+|---|---:|---|
+| Failed and debited | 383 | All 383 open |
+| Reversed and debited | 180 | All 180 resolved |
+
+The 383 open tickets provided supporting evidence of unresolved customer complaints associated with failed debited transactions.
+
+However, ticket status alone cannot establish whether a wallet credit was or was not processed.
+
+### D. Transaction channel concentration
+
+| Channel | Affected records | Principal |
+|---|---:|---:|
+| USSD | 713 | ₦5,272,240 |
+| Mobile app | 436 | ₦3,194,520 |
+| Agent network | 151 | ₦1,186,990 |
+| Unassigned | 29 | ₦193,180 |
+| Total | 1,329 | ₦9,846,930 |
+
+USSD accounted for approximately 53.6% of the affected transactions.
+
+This was noteworthy because USSD represented a smaller proportion of overall platform transaction activity in the supplied case analysis.
+
+### E. Monthly pattern
+
+The supplied case file identified June 2026 as a major operational spike.
+
+The uploaded workbook contains 248 affected transactions in June 2026, compared with the 246 reported in the original case file.
+
+This difference must be reconciled before publishing a final June financial breakdown.
+
+### F. Data quality observation
+
+The uploaded cleaned transaction table contains four affected records flagged as negative amounts.
+
+These records require separate review to establish whether they represent legitimate adjustments or data errors.
+
+The uploaded workbook also contains no missing amount values among the 1,329 affected cleaned records. This differs from the 61 missing amounts reported in the original case file.
+
+## 5. TESTING THE INVESTIGATION CLAIM
+
+### What would support the claim?
+
+- Failed transactions with wallet_debited = TRUE.
+- Open customer support tickets linked to those transactions.
+- Missing corresponding wallet credit entries.
+- Missing or insufficient reversal entries in the wallet ledger.
+- Partner bank records showing no corresponding refund or settlement reversal.
+
+### What would disprove or weaken the claim?
+
+- Wallet ledger records showing that all affected customers were credited.
+- Bank settlement evidence confirming that the funds were returned.
+- Evidence that wallet_debited is a historical transaction-event indicator rather than the customer's current wallet position.
+- Evidence that open tickets were administratively unresolved despite successful refunds.
+
+## 6. FINDINGS AND FORENSIC VERDICT
+
+The investigation identified 1,329 failed or reversed transactions with a TRUE wallet debit indicator, affecting 1,255 unique accounts.
+
+The strongest concern involved 614 failed transactions, including 383 linked to open customer support tickets.
+
+The 715 reversed transactions required a different interpretation because their associated 180 support tickets were resolved, although the debit indicator remained TRUE.
+
+**Verdict: Significant financial control exception requiring further investigation.**
+
+The available evidence supports concern about potentially outstanding customer wallet debits. However, the actual amount still owed to customers cannot be confirmed without wallet ledger and external settlement evidence.
+
+## 7. RECOMMENDATIONS
+
+1. Conduct a wallet credit audit for all 1,329 affected transactions.
+2. Prioritize the 614 failed transactions and their 383 open support tickets.
+3. Reconcile the 715 reversed transactions against actual wallet credit entries.
+4. Investigate the concentration of affected transactions on USSD.
+5. Review the June 2026 operational spike.
+6. Investigate the four negative-amount records.
+7. Introduce automated monitoring for failed transactions that remain debited beyond the expected reversal period.
+8. Maintain a traceable record of every debit, reversal, refund, and customer complaint.
+
+## 8. LIMITATIONS
+
+The investigation was based on the available transaction, user, and support ticket datasets.
+
+The available files did not establish the final wallet balance of affected customers or provide a complete wallet credit ledger.
+
+Partner bank settlement records must be reconciled separately before confirming the final amount recoverable or outstanding.
+
+The financial totals in the original case file also require reconciliation against the uploaded workbook before they can be treated as final.
+
+## 9. WEEK 2 OUTCOME
+
+Week 2 moved the investigation beyond general data quality assessment into a quantified financial control investigation.
+
+I identified affected transaction records, quantified the recorded principal and fees, linked transaction exceptions to customer support complaints, and established areas requiring additional financial verification.
+
+The investigation produced a defined population of transactions for further reconciliation and risk assessment in the subsequent analytical phase.
+
+**Next phase: Week 3 — Transaction Analysis and Partner Bank Settlement Reconciliation.**
