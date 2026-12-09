@@ -1,0 +1,95 @@
+# Week 1: Data Investigation and Familiarization
+
+## 1. Week Overview
+
+During Week 1 of my Afriment internship as a Forensic Data Analyst, I began examining the KoloVault financial and operational datasets to understand the available data, assess its quality, and identify issues that could affect financial analysis and reconciliation.
+
+The initial investigation focused on understanding the structure of the datasets, examining raw records, identifying inconsistencies, and establishing the need for data cleaning and validation before conducting further analysis.
+
+## 2. Datasets Received
+
+The investigation involved two Excel workbooks:
+
+### KoloVault All Datasets
+This workbook contained raw and cleaned tables relating to:
+
+- Users
+- Transactions
+- Savings plans
+- Agents
+- Referral payouts
+- Marketing spend
+- Customer support tickets
+
+### KoloVault Partner Bank Settlement
+This workbook contained:
+
+- Raw partner bank settlement records
+- Cleaned bank settlement records
+- KoloVault transaction details used for comparison
+- Bank-to-KoloVault amount differences
+- Reconciliation flags
+
+## 3. Initial Problems Observed
+
+During the initial dataset review, I observed several data quality issues requiring investigation.
+
+### Inconsistent Data Formats
+Some records contained dates in different formats, such as Excel date values and text-formatted dates.
+
+### Inconsistent Numeric Values
+Some financial amounts were stored as numbers, while others appeared as text containing currency notation.
+
+### Inconsistent Text Labels
+Some fields contained variations in capitalization, spacing, and naming conventions.
+
+### Missing and Inconsistent Values
+Certain records contained blank fields, text-based null values, or inconsistent representations of missing information.
+
+### Transaction Record Differences
+The raw and cleaned transaction tables contained different numbers of records, requiring validation of the cleaning process and assessment of record exclusions.
+
+## 4. Investigation Objectives
+
+My initial objectives were to:
+
+- Understand the structure and purpose of each dataset.
+- Identify data quality issues affecting analysis.
+- Examine the consistency of transaction identifiers and financial values.
+- Determine the data cleaning and validation requirements.
+- Establish a reliable foundation for transaction analysis and partner bank reconciliation.
+
+## 5. Methodology
+
+I approached the initial investigation through:
+
+1. Dataset inventory and table identification.
+2. Review of column names, data types, and record structures.
+3. Inspection of sample records to identify inconsistencies.
+4. Assessment of raw and cleaned dataset differences.
+5. Identification of fields essential for transaction matching and reconciliation.
+6. Documentation of observed issues requiring further investigation.
+
+## 6. Week 1 Findings
+
+The initial review established that the datasets required structured cleaning and validation before they could be relied upon for financial analysis.
+
+The transaction and settlement records contained important matching fields, including transaction references, amounts, dates, and transaction statuses.
+
+The observed inconsistencies demonstrated the need for standardized data formats, reliable identifiers, and validation checks to reduce the risk of inaccurate analytical conclusions.
+
+## 7. Week 1 Outcome
+
+Week 1 established the scope of the investigation and identified the data quality requirements for subsequent analysis.
+
+The findings provided a foundation for Week 2, which focused on data cleaning, standardization, and validation.
+
+## 8. Next Phase
+
+**Week 2: Data Cleaning and Validation**
+
+The next phase focused on preparing the datasets for reliable analysis by addressing inconsistencies, standardizing fields, and validating the cleaned records.
+
+---
+
+*Note: Initial data quality observations are not evidence of fraud. Further investigation and corroborating records are required before drawing conclusions about suspicious activity or financial loss.*
